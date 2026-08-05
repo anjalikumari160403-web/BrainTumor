@@ -1,1 +1,4 @@
 BrainTumorDataset/
+brain_tumor_model.pkl
+label_encoder.pkl
+scalar.pkl
