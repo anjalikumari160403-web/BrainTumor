@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brain Tumor Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="glass-card">
+
+<h1>🧠 Brain Tumor Detection</h1>
+
+<p class="subtitle">
+
+Upload an MRI Brain Scan for AI Prediction
+
+</p>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<label class="upload-box" id="uploadBox">
+
+<div class="upload-content">
+
+<h2>📤 Upload MRI Image</h2>
+
+<p>Click to Select Image</p>
+
+<p class="small">
+
+Supported: JPG | JPEG | PNG
+
+</p>
+
+</div>
+
+<input
+
+type="file"
+
+name="image"
+
+id="fileInput"
+
+accept="image/*"
+
+required>
+
+</label>
+
+<div class="preview-box">
+
+<img id="preview">
+
+</div>
+
+<button type="submit">
+
+Predict Tumor
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const input=document.getElementById("fileInput");
+
+const preview=document.getElementById("preview");
+
+const upload=document.getElementById("uploadBox");
+
+input.onchange=function(){
+
+const file=this.files[0];
+
+if(file){
+
+preview.src=URL.createObjectURL(file);
+
+preview.style.display="block";
+
+upload.style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

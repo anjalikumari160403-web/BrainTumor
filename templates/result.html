@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prediction Result</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="result-card">
+
+<h1>🧠 Prediction Result</h1>
+
+<img src="{{ image }}" alt="MRI Image">
+
+<div class="info">
+
+<strong>Tumor Type</strong>
+
+<br><br>
+
+{{ prediction }}
+
+</div>
+
+<div class="info">
+
+<strong>Confidence</strong>
+
+<br><br>
+
+{{ confidence }}
+
+</div>
+
+<div class="info">
+
+<strong>Status</strong>
+
+<br><br>
+
+{% if prediction == "No Tumor" %}
+
+<span class="success">
+✅ Brain appears normal.
+</span>
+
+{% else %}
+
+<span class="danger">
+⚠ Tumor Detected
+</span>
+
+{% endif %}
+
+</div>
+
+<a href="/" class="btn">
+
+🔄 Predict Another Image
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
